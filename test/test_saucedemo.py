@@ -46,7 +46,7 @@ def price_value(text):
 
 def test_TC01_valid_login(driver):
     login(driver)
-    assert "This text should not exist" in driver.title
+    assert wait_for(driver, (By.CLASS_NAME, "inventory_list")).is_displayed()
 
 
 def test_TC02_invalid_password(driver):
